@@ -1,0 +1,31 @@
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { assetTypes } from '../server/assets.mjs';
+
+const root = new URL('../', import.meta.url);
+const output = new URL('dist/server/', root);
+const metadata = new URL('dist/.openai/', root);
+const shared = new URL('dist/public/assets/', root);
+mkdirSync(output, { recursive: true });
+mkdirSync(metadata, { recursive: true });
+mkdirSync(shared, { recursive: true });
+copyFileSync(new URL('public/assets/demanda.js', root), new URL('demanda.js', shared));
+for (const name of ['app', 'catalog', 'pages', 'validation']) {
+  copyFileSync(new URL('server/' + name + '.mjs', root), new URL(name + '.mjs', output));
+}
+const assets = Object.entries(assetTypes).map(([path, type]) => {
+  const file = readFileSync(new URL('public' + path, root));
+  const content = type === 'image/webp' || type.startsWith('font/')
+    ? `Uint8Array.from(atob(${JSON.stringify(file.toString('base64'))}), char => char.charCodeAt(0))`
+    : JSON.stringify(file.toString('utf8'));
+  return `  ${JSON.stringify(path)}: [${JSON.stringify(type)}, () => ${content}]`;
+}).join(',\n');
+writeFileSync(new URL('index.js', output), `import { createApp } from './app.mjs';\n\nexport default createApp({\n${assets}\n});\n`);
+copyFileSync(new URL('.openai/hosting.json', root), new URL('hosting.json', metadata));
+mkdirSync(new URL('drizzle/meta/', metadata), { recursive: true });
+for (const path of ['drizzle/0001_inicial.sql', 'drizzle/0002_anexos.sql', 'drizzle/meta/_journal.json']) {
+  copyFileSync(new URL(path, root), new URL(path, metadata));
+}
+const { default: app } = await import(new URL('index.js', output));
+const response = await app.fetch(new Request('https://site.test/'), {});
+if (!response.ok || !(await response.text()).includes('disjuntores.webp')) throw new Error('A abertura do pacote falhou.');
+console.log('Worker e arquivos do site prontos em dist/.');

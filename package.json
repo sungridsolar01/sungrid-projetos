@@ -1,0 +1,12 @@
+{
+  "name": "sungrid-projetos",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "node --watch server/local.mjs",
+    "start": "node server/local.mjs",
+    "test": "node --test",
+    "build": "node scripts/build.mjs"
+  }
+}
