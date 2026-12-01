@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#22292C">
+  <meta name="description" content="Projetos elétricos residenciais e comerciais no estado de São Paulo. Envie seu levantamento ou indique um cliente pela Sungrid MRO.">
+  
+  <title>Projetos elétricos residenciais e comerciais | Sungrid MRO</title>
+  <link rel="icon" href="/assets/marca.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/barlow-semi-condensed-600.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=14">
+  <script src="/assets/site.js?v=8" type="module"></script>
+  <script src="/assets/planta.js?v=4" type="module"></script>
+</head>
+<body class="home">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="header"><div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Sungrid MRO, início"><img src="/assets/marca.svg" width="34" height="34" alt=""><span>Sungrid <small>MRO</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu" aria-label="Navegação principal"><a href="/" aria-current="page">Início</a><a href="#processo">Como funciona</a><a href="/arquitetos">Para arquitetos</a><a href="#duvidas">FAQ</a><a href="/contato">Contato</a></nav>
+    <a class="button secondary" href="/pedir-projeto" data-project-link>Pedir projeto</a>
+  </div></header>
+  <main id="conteudo">
+<section class="hero" aria-labelledby="hero-title"><div class="wrap">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title">Projeto<br> elétrico<span>.</span></h1>
+      <p class="hero-lead">Para residências e comércios.</p>
+      <p class="hero-description">Conte como você usa o imóvel hoje e o que pretende instalar. A Sungrid transforma esse levantamento em um projeto elétrico.</p>
+      <div class="hero-actions"><a class="button primary" href="/pedir-projeto" data-project-link>Começar levantamento</a><span>Cerca de 10 min</span></div>
+    </div>
+    <figure class="plan-figure" data-plan>
+      <div class="plan-toolbar">
+        <span>Tipo de imóvel</span>
+        <fieldset class="plan-picker" aria-label="Tipo de imóvel" data-plan-controls hidden><label><input type="radio" name="planta" value="residencial" checked><span>Residencial</span></label><label><input type="radio" name="planta" value="comercial"><span>Comercial</span></label></fieldset>
+      </div>
+      <div class="plan-stage">
+        <img data-plan-fallback src="/assets/disjuntores.webp" width="1400" height="950" alt="Detalhe de um quadro de distribuição elétrica.">
+        <canvas width="780" height="500" data-plan-canvas aria-hidden="true" hidden></canvas>
+      </div>
+      <figcaption><span data-plan-caption>Foto ilustrativa</span><a class="text-link plan-link" href="/pedir-projeto" data-project-link hidden>Usar no levantamento</a></figcaption>
+    </figure>
+  </div>
+  <div class="hero-footer"><span>Atendimento no estado de São Paulo</span><a class="text-link" href="#processo">Como funciona o pedido</a></div>
+</div>
+</section>
+<section id="processo" class="wrap section home-split" aria-labelledby="process-title">
+  <div>
+    <h2 id="process-title">Do levantamento<br> ao projeto</h2>
+    <p>O levantamento leva cerca de 10 minutos. Depois do envio, nossa equipe analisa os dados e entra em contato.</p>
+    <a class="text-link" href="/como-funciona">Conhecer o processo</a>
+  </div>
+  <ol class="questions process-details">
+  <li><details name="etapas-do-projeto" open>
+    <summary><b class="process-number" aria-hidden="true">01</b>Descreva o imóvel<span aria-hidden="true"></span></summary>
+    <p>Informe o padrão de entrada atual. Se tiver dúvidas, marque “Não sei” e anexe uma foto, se puder.</p>
+  </details></li>
+  <li><details name="etapas-do-projeto">
+    <summary><b class="process-number" aria-hidden="true">02</b>Liste os equipamentos<span aria-hidden="true"></span></summary>
+    <p>Conte o que já usa e o que pretende acrescentar à instalação.</p>
+  </details></li>
+  <li><details name="etapas-do-projeto">
+    <summary><b class="process-number" aria-hidden="true">03</b>Envie seu levantamento<span aria-hidden="true"></span></summary>
+    <p>Informe como podemos falar com você e envie os dados para a equipe Sungrid.</p>
+  </details></li></ol>
+</section>
+<section class="wrap section partner-section" aria-labelledby="partner-title">
+  <div class="partner-grid">
+    <div class="partner-photo"><img src="/assets/disjuntores.webp" width="1400" height="950" loading="lazy" alt="Fileira de disjuntores em um quadro de distribuição."></div>
+    <div class="partner-copy"><h2 id="partner-title">Para arquitetos</h2><p>Indique a Sungrid para um projeto residencial ou comercial. Seu cliente recebe um link para preencher o levantamento com o código da sua indicação.</p><a class="button partner-button" href="/arquitetos">Conhecer a parceria</a></div>
+  </div>
+</section>
+<section id="duvidas" class="wrap section home-split home-faq" aria-labelledby="faq-title">
+  <div><h2 id="faq-title">Dúvidas frequentes</h2><a class="text-link" href="/faq">Ver todas as dúvidas</a></div><div class="questions"><details><summary>E se eu não souber o tipo de ligação, o disjuntor ou a bitola?<span aria-hidden="true"></span></summary><p>Selecione “Não sei” nos campos que você não conseguir preencher. O formulário mostra um desenho do padrão para ajudar, e você pode anexar uma foto dele e da conta de luz.</p></details><details><summary>Posso incluir equipamentos que ainda vou comprar?<span aria-hidden="true"></span></summary><p>Sim. O formulário tem uma etapa para os equipamentos existentes e outra para os que pretende acrescentar, como ar-condicionado, cooktop ou carregador veicular.</p></details><details><summary>Quais imóveis a Sungrid atende?<span aria-hidden="true"></span></summary><p>O serviço é voltado a imóveis residenciais e comerciais no estado de São Paulo.</p></details></div>
+</section></main>
+  <footer class="footer"><div class="wrap">
+    <div class="footer-top">
+      <div><a class="brand" href="/" aria-label="Sungrid MRO, início"><img src="/assets/marca.svg" width="34" height="34" alt=""><span>Sungrid <small>MRO</small></span></a><p>Projetos elétricos residenciais e comerciais.<br>São José dos Campos, SP.</p></div>
+      <nav aria-label="Links do rodapé"><a href="/como-funciona">Como funciona</a><a href="/arquitetos">Para arquitetos</a><a href="/faq">FAQ</a><a href="/contato">Contato</a><a href="https://sungridsolar.site/">Sungrid Solar</a></nav>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Sungrid MRO</span><nav aria-label="Informações do site"><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><a href="/cookies">Cookies</a></nav></div>
+  </div></footer>
+</body>
+</html>
