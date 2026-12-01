@@ -4,13 +4,13 @@ import { assetTypes } from '../server/assets.mjs';
 const root = new URL('../', import.meta.url);
 const output = new URL('dist/server/', root);
 const metadata = new URL('dist/.openai/', root);
-const shared = new URL('dist/public/assets/', root);
 mkdirSync(output, { recursive: true });
 mkdirSync(metadata, { recursive: true });
-mkdirSync(shared, { recursive: true });
-copyFileSync(new URL('public/assets/demanda.js', root), new URL('demanda.js', shared));
+copyFileSync(new URL('public/assets/demanda.js', root), new URL('demanda.mjs', output));
 for (const name of ['app', 'catalog', 'pages', 'validation']) {
-  copyFileSync(new URL('server/' + name + '.mjs', root), new URL(name + '.mjs', output));
+  const source = readFileSync(new URL('server/' + name + '.mjs', root), 'utf8');
+  // The hosted Worker loads its JavaScript modules from the server directory.
+  writeFileSync(new URL(name + '.mjs', output), source.replaceAll("'../public/assets/demanda.js'", "'./demanda.mjs'"));
 }
 const assets = Object.entries(assetTypes).map(([path, type]) => {
   const file = readFileSync(new URL('public' + path, root));
