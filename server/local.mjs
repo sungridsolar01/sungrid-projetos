@@ -27,11 +27,15 @@ const assets = Object.fromEntries(Object.entries(assetTypes).map(([path, type]) 
 ]));
 const app = createApp(assets);
 const port = Number(process.env.PORT || 4173);
+// Em produção: ALLOWED_HOSTS=projetoeletrico.online,www.projetoeletrico.online e HOST=0.0.0.0
+const allowedHosts = ['127.0.0.1', 'localhost', '[::1]', ...String(process.env.ALLOWED_HOSTS || '').split(',').map(h => h.trim().toLowerCase()).filter(Boolean)];
+const bindHost = process.env.HOST || '127.0.0.1';
 const server = createServer(async (incoming, outgoing) => {
   try {
-    const host = incoming.headers.host;
-    const target = new URL('http://' + host);
-    if (!['127.0.0.1', 'localhost', '[::1]'].includes(target.hostname)) {
+    const host = incoming.headers['x-forwarded-host'] || incoming.headers.host;
+    const proto = String(incoming.headers['x-forwarded-proto'] || 'http').split(',')[0].trim() === 'https' ? 'https' : 'http';
+    const target = new URL(proto + '://' + host);
+    if (!allowedHosts.includes(target.hostname)) {
       outgoing.writeHead(421).end();
       return;
     }
@@ -49,8 +53,8 @@ const server = createServer(async (incoming, outgoing) => {
   }
 });
 server.on('close', () => DB.close());
-server.listen(port, '127.0.0.1', () => {
-  const origin = 'http://127.0.0.1:' + server.address().port;
+server.listen(port, bindHost, () => {
+  const origin = 'http://' + (bindHost === '0.0.0.0' ? '127.0.0.1' : bindHost) + ':' + server.address().port;
   console.log('Local  ' + origin);
   console.log('Painel ' + origin + '/equipe');
   if (!process.env.ADMIN_KEY) console.log('Chave em ' + fileURLToPath(keyPath));
