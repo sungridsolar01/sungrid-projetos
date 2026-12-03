@@ -18,6 +18,15 @@ for (const route of routes) {
 }
 writeFileSync(new URL('404.html', out), publicPage('/404', new URL('https://projetoeletrico.online/404')));
 for (const path of Object.keys(assetTypes)) cpSync(new URL('../public' + path, import.meta.url), new URL('.' + path, out));
+// Só para buscadores: nenhum menu ou página do site aponta para estes arquivos.
+// Endereços com barra no final, como o Pages responde, para o Google não cair em redirecionamento.
+const urls = routes.map(route => `  <url><loc>https://projetoeletrico.online${route === '/' ? '/' : route + '/'}</loc></url>`).join('\n');
+writeFileSync(new URL('sitemap.xml', out), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
+</urlset>
+`);
+writeFileSync(new URL('robots.txt', out), 'User-agent: *\nAllow: /\n\nSitemap: https://projetoeletrico.online/sitemap.xml\n');
 writeFileSync(new URL('CNAME', out), 'projetoeletrico.online\n');
 writeFileSync(new URL('.nojekyll', out), '');
 console.log(`docs/: ${routes.length} páginas + 404`);
