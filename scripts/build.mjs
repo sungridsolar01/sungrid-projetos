@@ -7,7 +7,7 @@ const metadata = new URL('dist/.openai/', root);
 mkdirSync(output, { recursive: true });
 mkdirSync(metadata, { recursive: true });
 copyFileSync(new URL('public/assets/demanda.js', root), new URL('demanda.mjs', output));
-for (const name of ['app', 'catalog', 'pages', 'validation']) {
+for (const name of ['app', 'catalog', 'pages', 'planta-eletrica', 'validation']) {
   const source = readFileSync(new URL('server/' + name + '.mjs', root), 'utf8');
   // The hosted Worker loads its JavaScript modules from the server directory.
   writeFileSync(new URL(name + '.mjs', output), source.replaceAll("'../public/assets/demanda.js'", "'./demanda.mjs'"));

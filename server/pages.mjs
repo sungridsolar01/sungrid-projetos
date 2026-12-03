@@ -1,4 +1,5 @@
 import { catalogo, grupos, objetivos } from '../public/assets/demanda.js';
+import { paredes, quadro, sistemas } from './planta-eletrica.mjs';
 
 export const escape = (value = '') => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -37,9 +38,9 @@ export function layout(path, title, content, { description, internal = false } =
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" href="/assets/barlow-semi-condensed-600.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=14">
+  <link rel="stylesheet" href="/assets/site.css?v=16">
   <script src="/assets/site.js?v=8" type="module"></script>
-  ${path === '/' ? '<script src="/assets/planta.js?v=4" type="module"></script>' : ''}
+  ${path === '/' ? '<script src="/assets/planta.js?v=4" type="module"></script><script src="/assets/instalacao.js?v=1" type="module"></script>' : ''}
 </head>
 <body${path === '/' ? ' class="home"' : ''}>
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -82,6 +83,44 @@ const processDetails = `<ol class="questions process-details">${steps.map(([, ti
     <p>${copy}</p>
   </details></li>`).join('')}</ol>`;
 
+// Planta elétrica interativa. Sem JavaScript, todos os pontos aparecem juntos.
+const sistemasInfo = [
+  ['luz', 'Iluminação', '32 luminárias, da sala ao jardim, divididas em três circuitos.'],
+  ['tomada', 'Tomadas', '39 pontos de tomada. Cozinha, banheiros e área de serviço têm circuitos próprios.'],
+  ['ar', 'Ar-condicionado', '5 aparelhos, cada um com seu próprio disjuntor.'],
+  ['cooktop', 'Cooktop', 'Um circuito só para o cooktop, da bancada até o quadro.'],
+  ['forno', 'Forno', 'Fica ao lado do cooktop, mas em um circuito separado.'],
+  ['lavadora', 'Lavadora', 'Circuito exclusivo na área de serviço.'],
+  ['chuveiro', 'Chuveiro', '2 chuveiros elétricos, cada um com fio e disjuntor próprios.'],
+  ['carro', 'Carro elétrico', 'Carregador na garagem, o equipamento de maior potência desta casa.'],
+  ['bomba', 'Piscina', 'A bomba da piscina recebe energia por um circuito próprio.']
+];
+const simbolo = (id, x, y) => {
+  const forma = id === 'luz' ? `<circle cx="${x}" cy="${y}" r="5.5"/><path d="m${x - 3.5} ${y - 3.5} 7 7m0-7-7 7"/>`
+    : id === 'tomada' ? `<path d="M${x - 5} ${y + 4}h10l-5-9z"/>`
+    : `<path d="m${x} ${y - 7} 7 7-7 7-7-7z"/>`;
+  return `<g class="ip" data-x="${x}" data-y="${y}"><circle class="ip-halo" cx="${x}" cy="${y}" r="13"/>${forma}</g>`;
+};
+// O quarto valor marca os nomes que somem no celular, onde não há espaço.
+const comodos = [['Churrasqueira', 444, 100], ['Sala', 454, 470], ['Garagem', 631, 510], ['Copa', 412, 322, 1], ['Cozinha', 522, 318, 1], ['Quarto', 104, 385, 1], ['Quarto', 50, 545, 1], ['Quarto', 205, 450, 1], ['Banho', 165, 385, 1]];
+const installation = `
+<section id="planta" class="wrap section installation" aria-labelledby="planta-title" data-instalacao>
+  <div class="installation-copy">
+    <h2 id="planta-title">A elétrica por trás da casa</h2>
+    <p>Passe o mouse ou o dedo pela planta de exemplo. Cada equipamento mostra o caminho do fio até o quadro de energia.</p>
+    <fieldset class="system-picker" data-instalacao-controles hidden><legend class="sr-only">Realçar na planta</legend>${sistemasInfo.map(([id, label, text]) => `<label><input type="radio" name="sistema" value="${id}" data-texto="${text}"><span>${label}</span></label>`).join('')}</fieldset>
+  </div>
+  <figure class="installation-figure">
+    <svg viewBox="0 0 720 620" role="img" aria-label="Planta elétrica de uma casa térrea, com iluminação, tomadas e equipamentos ligados ao quadro de energia.">
+      <path class="i-walls" d="${paredes}"/>
+      ${sistemasInfo.map(([id]) => `<g class="i-system" data-sistema="${id}"><path class="i-wire" pathLength="1" d="${sistemas[id].fios}"/>${sistemas[id].pontos.map(([x, y]) => simbolo(id, x, y)).join('')}</g>`).join('')}
+      ${comodos.map(([name, x, y, minor]) => `<text class="i-room${minor ? ' i-room-minor' : ''}" x="${x}" y="${y}" text-anchor="middle">${name}</text>`).join('')}
+      <rect class="i-board" x="${quadro[0] - 8}" y="${quadro[1] - 6}" width="16" height="12"/><text class="i-board-label" x="${quadro[0] + 13}" y="${quadro[1] + 5}">Quadro</text>
+    </svg>
+    <figcaption><span data-instalacao-texto aria-live="polite">Planta de exemplo de uma casa térrea.</span></figcaption>
+  </figure>
+</section>`;
+
 const home = `
 <section class="hero" aria-labelledby="hero-title"><div class="wrap">
   <div class="hero-grid">
@@ -114,6 +153,7 @@ const home = `
   </div>
   ${processDetails}
 </section>
+${installation}
 <section class="wrap section partner-section" aria-labelledby="partner-title">
   <div class="partner-grid">
     <div class="partner-photo"><img src="/assets/disjuntores.webp" width="1400" height="950" loading="lazy" alt="Fileira de disjuntores em um quadro de distribuição."></div>

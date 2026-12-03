@@ -107,6 +107,32 @@ p { color: var(--muted); }
 .home-split .text-link { display: inline-flex; margin-top: 1.4rem; }
 .text-link { font-weight: 500; text-decoration-color: var(--muted); text-underline-offset: .35em; }
 .text-link:hover { text-decoration-color: var(--accent); }
+/* Planta elétrica interativa: tudo apagado, o sistema escolhido acende com o fio até o quadro. */
+.installation { display: grid; grid-template-columns: minmax(0, 4.5fr) minmax(0, 7.5fr); gap: clamp(1.75rem, 4vw, 4rem); align-items: center; padding-top: 0; }
+.installation-copy > p { max-width: 40ch; margin-top: 1rem; }
+.system-picker { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 0; padding: 0; border: 0; min-width: 0; }
+.system-picker label { position: relative; cursor: pointer; }
+.system-picker input { position: absolute; opacity: 0; }
+.system-picker span { display: flex; align-items: center; min-height: 44px; padding: .35rem .85rem; border: 1px solid var(--line); border-radius: var(--r-control); color: var(--ink-2); font-size: .9375rem; transition: color .16s, background-color .16s, border-color .16s; }
+.system-picker input:checked + span { border-color: var(--accent); background: rgb(201 240 77 / .09); color: var(--accent); }
+.system-picker input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.installation-figure { min-width: 0; border: 1px solid var(--line); background: var(--hero); }
+.installation-figure svg { display: block; width: 100%; height: auto; max-height: max(26rem, 100svh - 11rem); cursor: crosshair; touch-action: pan-y; user-select: none; }
+.installation-figure figcaption { display: flex; align-items: center; min-height: 64px; padding: .6rem 1.05rem; border-top: 1px solid var(--line); color: var(--text); line-height: 1.45; }
+.i-walls { fill: var(--line-strong); }
+.i-room, .i-board-label { paint-order: stroke; stroke: var(--hero); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.i-room { fill: var(--muted); font: 400 12px var(--text-font); }
+.i-wire { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.ip { fill: var(--hero); stroke: var(--line-strong); stroke-width: 1.2; transition: stroke .16s; }
+.ip-halo { fill: none; stroke: none; }
+.i-system.is-on .i-wire { opacity: .75; stroke-dashoffset: 0; transition: stroke-dashoffset .6s ease-out; }
+.i-system.is-on .ip { stroke: var(--accent); stroke-width: 1.8; }
+.i-system.is-on .ip > :not(.ip-halo) { fill: var(--bg); }
+.i-system.is-on .ip-halo { fill: rgb(201 240 77 / .14); }
+.i-system.is-on .ip.is-near .ip-halo { stroke: var(--accent); stroke-width: 1.5; }
+.i-board { fill: var(--text); }
+.i-board-label { fill: var(--text); font: 600 12px var(--text-font); }
+
 .partner-section { padding-top: 0; }
 .partner-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); min-height: 390px; }
 .partner-photo { position: relative; min-height: 210px; background: var(--surface); }
@@ -345,7 +371,11 @@ input::file-selector-button { border-radius: var(--r-control); min-height: 44px;
   .menu a { padding-block: .5rem; }
   .hero-grid { grid-template-columns: 1fr; gap: 1.65rem; }
   .hero h1 { font-size: clamp(3.85rem, 12vw, 5.8rem); }
-  .home-split, .partner-grid { grid-template-columns: 1fr; }
+  .home-split, .partner-grid, .installation { grid-template-columns: minmax(0, 1fr); }
+  .i-room, .i-board-label { font-size: 25px; }
+  .ip { transform: scale(1.4); transform-box: fill-box; transform-origin: center; }
+  .i-system.is-on .i-wire { stroke-width: 2.6; }
+  .i-room-minor { display: none; }
   .process-grid { grid-template-columns: 1fr; gap: 2rem; }
   .process-grid > :nth-child(n) { margin-top: 0; }
   .text-link { min-height: 44px; align-items: center; }
