@@ -48,7 +48,7 @@ Antes de dar uma tela por pronta: rode `scripts/varredura.mjs` da skill cara-pro
 - Quantidades usam −/+ (`.qty`). Botões de equipamento agrupados por ambiente (`.chip-group`). Cada item mostra a própria potência no cabeçalho, em amarelo quando faltam dados.
 - O resultado (`.demand-box`) fica preso ao pé da tela enquanto se preenche: número grande, medidor e uma frase. Ao abrir os detalhes, ele sai da posição fixa. Estado pela cor da borda esquerda e do medidor: `--accent` com folga, `--warn` no limite e `--error` acima. É a única exceção à regra de uma só cor de ação, porque são cores de estado, não de ação. Texto para o cliente em kW. "kVA" só aparece nos detalhes.
 
-- A seção `#planta` da home usa a geometria de uma planta real, sem textos, cotas ou identificação (`server/planta-eletrica.mjs`). Estrutura dominante: a planta, com todos os pontos apagados. O sistema sob o mouse ou o dedo acende junto com o fio até o quadro. Os botões fazem o mesmo pelo teclado.
+- A seção `#planta` da home mostra uma casa fictícia, desenhada para o site (`server/planta-eletrica.mjs`). Estrutura dominante: a planta, com todos os pontos apagados. O sistema sob o mouse ou o dedo acende junto com o fio até o quadro. Os botões fazem o mesmo pelo teclado.
 
 ## Referências e ativos
 
