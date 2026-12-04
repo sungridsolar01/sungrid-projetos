@@ -1,0 +1,116 @@
+/* Página /energia-solar. Usa os tokens de site.css. O telhado é o bloco cheio na cor de ação. */
+.solar-abertura { overflow: clip; background: linear-gradient(var(--hero), var(--bg) 85%); }
+.solar-palco { display: grid; grid-template-columns: minmax(20rem, 4.4fr) minmax(0, 7.6fr); align-items: center; }
+.solar-texto { position: relative; z-index: 1; padding-block: 2.5rem 4rem; }
+.solar-texto h1 { margin: 1rem 0; font-size: clamp(3.6rem, 7vw, 6.4rem); line-height: .86; letter-spacing: -.036em; }
+.solar-conta { display: grid; margin-top: 2.25rem; }
+.solar-conta label { font-weight: 600; }
+.solar-conta output { font: 600 clamp(2.6rem, 4.4vw, 3.8rem)/1.15 var(--heading); letter-spacing: -.026em; font-variant-numeric: tabular-nums; }
+.solar-escala { display: flex; justify-content: space-between; color: var(--muted); font: 500 .8125rem/1.4 var(--mono); }
+:is(.solar-conta, .solar-hora) input { --cheio: 5%; appearance: none; width: 100%; height: 48px; margin: 0; background: linear-gradient(90deg, var(--accent) var(--cheio), var(--line-strong) 0) center / 100% 3px no-repeat, repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px 5%) center / 100% 15px no-repeat; cursor: grab; touch-action: pan-y; }
+:is(.solar-conta, .solar-hora) input::-webkit-slider-thumb { appearance: none; width: 22px; height: 36px; border: 4px solid var(--bg); border-radius: var(--r-control); background: var(--accent); }
+:is(.solar-conta, .solar-hora) input::-moz-range-thumb { width: 14px; height: 28px; border: 4px solid var(--bg); border-radius: var(--r-control); background: var(--accent); }
+.solar-maquete { position: relative; margin-right: calc(clamp(1rem, 5vw, 5rem) * -1); }
+.solar-maquete svg { display: block; width: 100%; height: auto; overflow: visible; }
+.solar-maquete figcaption { position: absolute; right: clamp(1rem, 5vw, 5rem); top: 2.5rem; color: var(--muted); font: 500 .8125rem/1.4 var(--mono); }
+
+.solar-resultado { position: relative; z-index: 1; display: grid; gap: 1.25rem; margin-top: -2rem; padding: clamp(1.25rem, 2.6vw, 2.25rem); border: 1px solid var(--line-strong); border-radius: var(--r-panel); background: var(--bg); }
+.solar-resultado dl { display: grid; grid-template-columns: 2.2fr repeat(3, 1fr); gap: 1.25rem; align-items: end; margin: 0; }
+.solar-resultado dt { color: var(--muted); font-size: .9375rem; }
+.solar-resultado dd { margin: 0; font: 600 clamp(1.5rem, 2.5vw, 2.2rem)/1.15 var(--heading); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.solar-valor dd { font-size: clamp(2.9rem, 5.6vw, 4.8rem); line-height: 1; }
+.solar-valor small { color: var(--muted); font: 400 1rem var(--text-font); letter-spacing: 0; }
+.solar-confirma { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 1.25rem; align-items: end; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.solar-nota { font-size: .9375rem; }
+.solar-nota a { color: var(--text); }
+
+.solar-opcoes { display: flex; flex-wrap: wrap; gap: .4rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.solar-opcoes legend { margin-bottom: .35rem; padding: 0; font-size: .9rem; font-weight: 600; }
+.solar-opcoes label { position: relative; cursor: pointer; }
+.solar-opcoes input { position: absolute; opacity: 0; }
+.solar-opcoes label span { display: grid; place-items: center; min-width: 48px; min-height: 48px; padding: .35rem .9rem; border: 1px solid var(--line-strong); border-radius: var(--r-control); color: var(--ink-2); font-size: .9375rem; transition: color .16s, background-color .16s, border-color .16s; }
+.solar-opcoes label:hover span { color: var(--text); }
+.solar-opcoes input:checked + span { border-color: var(--accent); background: rgb(201 240 77 / .09); color: var(--accent); }
+.solar-opcoes input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Maquete e carta */
+.c-lote { fill: var(--surface); stroke: var(--line); }
+.c-sombra { fill: var(--sunk); }
+.c-parede { fill: var(--ink-2); stroke: var(--bg); stroke-width: 1; stroke-linejoin: round; }
+.c-lado { fill: var(--muted); }
+.c-vao { fill: var(--surface); }
+.c-telha { fill: var(--line-strong); stroke: var(--bg); stroke-linejoin: round; }
+.c-agua { fill: var(--raised); }
+.c-vaga { fill: none; stroke: var(--line-strong); stroke-width: .8; }
+.c-placa { fill: var(--accent); stroke: var(--bg); stroke-width: 1; }
+.c-cota { fill: none; stroke: var(--muted); }
+.c-ponta { fill: var(--accent); }
+.c-medida { fill: var(--text); font: 500 16px var(--mono); }
+.c-pessoa { fill: var(--text); stroke: var(--text); stroke-width: 0; stroke-linecap: round; }
+.c-anel { fill: var(--surface); stroke: var(--line-strong); }
+.c-traco { stroke: var(--line-strong); }
+.c-letra { fill: var(--muted); font: 600 24px var(--heading); }
+.c-norte { fill: var(--accent); }
+.c-curva { fill: none; stroke: var(--line-strong); stroke-dasharray: 3 5; }
+.c-curva.is-on { stroke: var(--warn); stroke-width: 1.8; stroke-dasharray: none; }
+.c-raio { stroke: var(--warn); stroke-dasharray: 2 6; }
+.c-sol { fill: var(--warn); }
+
+.solar-estudo { margin-top: clamp(4.5rem, 8vw, 7rem); background: var(--hero); }
+.solar-estudo > .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.solar-carta { margin-top: clamp(-5rem, -5vw, -2rem); } /* a carta atravessa a borda da seção */
+.solar-carta svg { display: block; width: 100%; height: auto; cursor: grab; touch-action: pan-y; user-select: none; }
+.solar-leitura { display: grid; gap: 1.1rem; padding-top: clamp(2rem, 4vw, 3.5rem); }
+.solar-percentual { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: center; }
+.solar-percentual output { color: var(--text); font: 600 clamp(4rem, 7.5vw, 6.5rem)/.9 var(--heading); letter-spacing: -.036em; font-variant-numeric: tabular-nums; }
+.solar-direcoes { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.solar-direcoes label span { min-width: 0; padding-inline: 0; }
+.solar-hora { display: grid; grid-template-columns: auto 1fr; gap: 0 1rem; align-items: baseline; }
+.solar-hora label { font-size: .9rem; font-weight: 600; }
+.solar-hora output { color: var(--ink-2); font-size: .9375rem; text-align: right; }
+.solar-hora input { grid-column: 1 / -1; }
+
+/* Corte da casa com duas leituras */
+.solar-caminho { padding-top: clamp(4rem, 7vw, 7rem); }
+.solar-caminho header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.25rem; }
+.solar-corte { display: block; width: 100%; height: auto; margin-top: 1.5rem; }
+.k-chao, .k-casa { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.k-placa { fill: var(--accent); }
+.k-fio { fill: none; stroke: var(--accent); stroke-width: 2; }
+.k-caixa { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.5; }
+.k-opcional { stroke-dasharray: 5 4; }
+.k-marca { fill: var(--bg); stroke: var(--accent); }
+.k-numero { fill: var(--accent); font: 500 15px var(--mono); }
+.solar-pontos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; counter-reset: ponto; }
+.solar-pontos li { counter-increment: ponto; }
+.solar-pontos h3 { margin-bottom: .6rem; font-size: 1.45rem; }
+.solar-pontos h3::before { content: counter(ponto) ' '; color: var(--accent); font: 500 .9rem var(--mono); }
+.solar-pontos p { font-size: .9375rem; }
+.solar-caminho:has([data-leitura-projeto]:checked) .l-casa, .solar-caminho:not(:has([data-leitura-projeto]:checked)) .l-projeto { display: none; }
+.solar-duvidas .actions { margin-top: 1.4rem; }
+
+@media (max-width: 1000px) {
+  .solar-estudo > .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .solar-carta { max-width: 560px; width: 100%; margin-inline: auto; }
+  .solar-resultado dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .solar-valor { grid-column: 1 / -1; }
+  .solar-confirma { grid-template-columns: minmax(0, 1fr) auto; }
+  .solar-confirma .button { grid-column: 1 / -1; }
+  .solar-pontos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 750px) {
+  .solar-palco { grid-template-columns: minmax(0, 1fr); }
+  .solar-texto { padding-block: 1.75rem 0; }
+  .solar-conta { margin-top: 1.25rem; }
+  .solar-maquete { margin-inline: -1rem; }
+  .solar-maquete figcaption { top: .75rem; right: 1rem; }
+  .solar-resultado { margin-top: 0; }
+  .solar-direcoes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* unidades do desenho: o SVG encolhe no celular, então o texto cresce para continuar legível */
+  .c-medida { font-size: 30px; }
+  .c-letra { font-size: 32px; }
+  .solar-confirma { grid-template-columns: minmax(0, 1fr); }
+  .k-marca { transform: scale(1.7); transform-box: fill-box; transform-origin: center; }
+  .k-numero { font-size: 26px; }
+  .solar-pontos { grid-template-columns: minmax(0, 1fr); }
+}

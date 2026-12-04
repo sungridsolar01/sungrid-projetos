@@ -9,7 +9,7 @@ const out = new URL('../docs/', import.meta.url);
 rmSync(out, { recursive: true, force: true });
 mkdirSync(new URL('assets/', out), { recursive: true });
 
-const routes = ['/', '/como-funciona', '/pedir-projeto', '/arquitetos', '/arquitetos/estimativa', '/arquitetos/indicar', '/faq', '/contato', '/privacidade', '/termos', '/cookies'];
+const routes = ['/', '/como-funciona', '/energia-solar', '/pedir-projeto', '/arquitetos', '/arquitetos/estimativa', '/arquitetos/indicar', '/faq', '/contato', '/privacidade', '/termos', '/cookies'];
 for (const route of routes) {
   const html = publicPage(route, new URL('https://projetoeletrico.online' + route));
   const dir = new URL('.' + (route === '/' ? '/' : route + '/'), out);

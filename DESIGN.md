@@ -50,6 +50,13 @@ Antes de dar uma tela por pronta: rode `scripts/varredura.mjs` da skill cara-pro
 
 - A seção `#planta` da home mostra uma casa fictícia, desenhada para o site (`server/planta-eletrica.mjs`). Estrutura dominante: a planta, com todos os pontos apagados. O sistema sob o mouse ou o dedo acende junto com o fio até o quadro. Os botões fazem o mesmo pelo teclado.
 
+## Energia solar (`/energia-solar`)
+
+- Estrutura dominante: maquete em escala. O telhado se enche de placas conforme a conta de luz. Por quê: a pessoa vê o tamanho do sistema antes de ler um número. O telhado é o bloco cheio na cor de ação da página.
+- Para arquitetos, a carta solar em planta: o telhado gira, o sol e a sombra seguem a geometria real de São José dos Campos. A geração por orientação vem do PVGIS e fica em `solar.js`. O sol usa `--warn`, só dentro do desenho.
+- O corte da casa tem duas leituras, cliente e projeto, trocadas só com CSS.
+- `solar-calculo.js` repete a fórmula, os preços e a mensagem da calculadora de sungridsolar.site. Se mudar lá, mude aqui. `npm test` confere.
+
 ## Referências e ativos
 
 - A notação de engenharia e a paleta contida foram exploradas a partir dos projetos da Euclid Power e da SNRG. O movimento como expressão da energia veio da Global Grids Catalyst. [Daylight Design](https://www.daylightdesign.com/projects/euclid-power) · [ThirtyTwo Studio](https://www.thirtytwo.studio/project/snrg-visual-identity) · [Human After All](https://www.humanafterall.studio/work/global-grids-catalyst/)

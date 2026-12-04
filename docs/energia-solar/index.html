@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181E21">
+  <meta name="description" content="Calcule placas, potência e valor do seu sistema de energia solar em São Paulo. Arquitetos podem estudar a orientação do telhado, o sol e a sombra.">
+  
+  <title>Energia solar: calculadora e estudo de telhado | Sungrid MRO</title>
+  <link rel="icon" href="/assets/marca.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/barlow-semi-condensed-600.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=18">
+  <link rel="stylesheet" href="/assets/solar.css?v=1"><script src="/assets/solar.js?v=1" type="module"></script>
+  <script src="/assets/site.js?v=8" type="module"></script>
+  
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="header"><div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Sungrid MRO, início"><img src="/assets/marca.svg" width="34" height="34" alt=""><span>Sungrid <small>MRO</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu" aria-label="Navegação principal"><a href="/">Início</a><a href="/como-funciona">Como funciona</a><a href="/energia-solar" aria-current="page">Energia solar</a><a href="/arquitetos">Para arquitetos</a><a href="/faq">FAQ</a><a href="/contato">Contato</a></nav>
+    <a class="button primary" href="/pedir-projeto">Pedir projeto</a>
+  </div></header>
+  <main id="conteudo">
+<section class="solar-abertura" aria-labelledby="solar-titulo">
+  <form class="wrap" data-solar novalidate>
+    <div class="solar-palco">
+      <div class="solar-texto">
+        <p class="eyebrow">Calculadora solar</p>
+        <h1 id="solar-titulo">Energia solar<span class="dot" aria-hidden="true">.</span></h1>
+        <p>Arraste o valor da sua conta e veja o sistema no telhado.</p>
+        <div class="solar-conta">
+          <label for="solar-gasto">Sua conta de luz por mês</label>
+          <output for="solar-gasto" data-gasto>R$ 500</output>
+          <input id="solar-gasto" name="gasto" type="range" min="0" max="10000" step="50" value="500" aria-valuetext="R$ 500">
+          <div class="solar-escala" aria-hidden="true"><span>R$ 0</span><span>R$ 10.000 ou mais</span></div>
+        </div>
+      </div>
+      <figure class="solar-maquete">
+        <svg viewBox="0 0 860 600" role="img" aria-label="Maquete de uma construção com placas solares no telhado, desenhada em escala." data-maquete></svg>
+        <figcaption data-porte>Construção ilustrativa, em escala</figcaption>
+      </figure>
+    </div>
+    <div class="solar-resultado">
+      <dl>
+        <div class="solar-valor"><dt>Valor estimado do projeto</dt><dd><small data-apartir hidden>a partir de </small><span data-valor>–</span></dd></div>
+        <div><dt>Placas</dt><dd data-placas>–</dd></div>
+        <div><dt>Potência</dt><dd data-kwp>–</dd></div>
+        <div><dt>Área de placas</dt><dd data-area>–</dd></div>
+      </dl>
+      <div class="solar-confirma">
+        <label class="field"><span>Cidade (SP)</span><input name="cidade" list="solar-cidades" autocomplete="address-level2" placeholder="Digite e selecione"></label>
+        <datalist id="solar-cidades"></datalist>
+        <fieldset class="solar-opcoes"><legend>Quer bateria?</legend><label><input type="radio" name="baterias" value="sim"><span>Sim</span></label><label><input type="radio" name="baterias" value="nao"><span>Não</span></label></fieldset>
+        <button class="button primary" type="submit">Confirmar no WhatsApp</button>
+      </div>
+      <p class="form-status" role="alert" data-erro hidden></p>
+      <p class="solar-nota">Inclui equipamentos, aprovação do projeto e instalação. Estimativa sujeita à confirmação pela equipe Sungrid.<noscript> Ative o JavaScript para usar a calculadora ou fale com a equipe pelo WhatsApp (12) 99188-6006.</noscript></p>
+    </div>
+  </form>
+</section>
+
+<section class="solar-estudo" aria-labelledby="estudo-titulo" data-estudo>
+  <div class="wrap">
+    <figure class="solar-carta">
+      <svg viewBox="0 0 640 640" role="img" aria-label="Carta solar em planta, com o telhado no centro, a posição do sol e a sombra." data-carta></svg>
+    </figure>
+    <div class="solar-leitura">
+      <p class="eyebrow">Para arquitetos</p>
+      <h2 id="estudo-titulo">Gire o telhado</h2>
+      <p class="solar-percentual"><output data-percentual>100%</output><span data-percentual-texto>da melhor geração possível na região</span></p>
+      <fieldset class="solar-opcoes solar-direcoes"><legend>Telhado voltado para</legend><label><input type="radio" name="azimute" value="0" checked aria-label="Norte"><span>N</span></label><label><input type="radio" name="azimute" value="45" aria-label="Nordeste"><span>NE</span></label><label><input type="radio" name="azimute" value="90" aria-label="Leste"><span>L</span></label><label><input type="radio" name="azimute" value="135" aria-label="Sudeste"><span>SE</span></label><label><input type="radio" name="azimute" value="180" aria-label="Sul"><span>S</span></label><label><input type="radio" name="azimute" value="225" aria-label="Sudoeste"><span>SO</span></label><label><input type="radio" name="azimute" value="270" aria-label="Oeste"><span>O</span></label><label><input type="radio" name="azimute" value="315" aria-label="Noroeste"><span>NO</span></label></fieldset>
+      <fieldset class="solar-opcoes"><legend>Inclinação</legend><label><input type="radio" name="inclinacao" value="10"><span>10°</span></label><label><input type="radio" name="inclinacao" value="20" checked><span>20°</span></label><label><input type="radio" name="inclinacao" value="30"><span>30°</span></label></fieldset>
+      <fieldset class="solar-opcoes"><legend>Época do ano</legend><label><input type="radio" name="declinacao" value="-23.44"><span>Dezembro</span></label><label><input type="radio" name="declinacao" value="0"><span>Março e setembro</span></label><label><input type="radio" name="declinacao" value="23.44" checked><span>Junho</span></label></fieldset>
+      <div class="solar-hora"><label for="solar-hora">Hora solar</label><output for="solar-hora" data-hora>15h</output><input id="solar-hora" name="hora" type="range" min="7" max="17" step="0.25" value="15"></div>
+      <p class="solar-nota">Geração anual: <a href="https://re.jrc.ec.europa.eu/pvg_tools/en/" rel="noopener">PVGIS</a>, São José dos Campos. Não considera sombra de vizinhos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap solar-caminho" aria-labelledby="caminho-titulo">
+  <header>
+    <h2 id="caminho-titulo">Do telhado à rede</h2>
+    <fieldset class="solar-opcoes"><legend class="sr-only">Mostrar explicação para</legend>
+      <label><input type="radio" name="leitura" value="casa" checked><span>Para minha casa</span></label>
+      <label><input type="radio" name="leitura" value="projeto" data-leitura-projeto><span>Para o meu projeto</span></label>
+    </fieldset>
+  </header>
+  <svg class="solar-corte" viewBox="0 0 1200 400" role="img" aria-label="Corte de uma casa: a energia sai das placas, passa pelo inversor, pela bateria e pelo quadro e chega ao medidor e à rede.">
+    <path class="k-chao" d="M0 360H1200"/>
+    <path class="k-casa" d="M170 360V190L470 70L770 190V360M140 202L470 70L800 202M470 190V360M170 190H770"/>
+    <path class="k-placa" d="M190 170L440 70L446 84L196 184Z"/>
+    <path class="k-casa" d="M1010 360V90M975 112H1045M985 134H1035M900 360V255H940V360M1010 112C1070 140 1140 146 1200 140"/>
+    <path class="k-fio" d="M318 127V250H590V285H920V275M920 255V150L1010 112"/>
+    <rect class="k-caixa" x="290" y="225" width="56" height="50"/><rect class="k-caixa k-opcional" x="405" y="222" width="44" height="80"/><rect class="k-caixa" x="565" y="225" width="50" height="76"/><rect class="k-caixa" x="904" y="262" width="32" height="38"/>
+    <rect class="k-marca" x="305" y="79" width="26" height="26"/><text class="k-numero" x="318" y="97" text-anchor="middle">1</text><rect class="k-marca" x="305" y="237" width="26" height="26"/><text class="k-numero" x="318" y="255" text-anchor="middle">2</text><rect class="k-marca" x="414" y="249" width="26" height="26"/><text class="k-numero" x="427" y="267" text-anchor="middle">3</text><rect class="k-marca" x="577" y="249" width="26" height="26"/><text class="k-numero" x="590" y="267" text-anchor="middle">4</text><rect class="k-marca" x="907" y="268" width="26" height="26"/><text class="k-numero" x="920" y="286" text-anchor="middle">5</text>
+  </svg>
+  <ol class="solar-pontos"><li><h3>Placas</h3><p class="l-casa">Transformam a luz em energia. Em dia nublado continuam gerando, só que menos.</p><p class="l-projeto">Reserve cerca de 2,7 m² por placa e some perto de 15 kg/m² à carga do telhado. Caixa-d’água e platibanda ao norte das placas fazem sombra nelas.</p></li><li><h3>Inversor</h3><p class="l-casa">Converte a energia das placas para a que você usa na tomada.</p><p class="l-projeto">Pede parede ventilada, sem sol direto e com acesso. Deixe o eletroduto do telhado até ele previsto na obra.</p></li><li><h3>Bateria, se quiser</h3><p class="l-casa">Guarda energia para a noite e mantém ligados os circuitos escolhidos quando falta luz.</p><p class="l-projeto">Separe um local ventilado, fora dos quartos, e um quadro só com os circuitos que ficam ligados.</p></li><li><h3>Quadro</h3><p class="l-casa">A casa usa primeiro a energia que vem do telhado.</p><p class="l-projeto">Deixe espaço no quadro para o disjuntor do sistema solar e as proteções contra surto.</p></li><li><h3>Medidor</h3><p class="l-casa">O que sobra vai para a rede e vira crédito, que vale por 60 meses.</p><p class="l-projeto">O padrão de entrada limita a potência do sistema. Confira isso ainda no projeto elétrico.</p></li></ol>
+</section>
+
+<section class="wrap section home-split solar-duvidas" aria-labelledby="solar-duvidas">
+  <div>
+    <h2 id="solar-duvidas">Antes de instalar</h2>
+    <p>Vai construir ou reformar? Junte o solar ao projeto elétrico desde o começo.</p>
+    <div class="actions"><a class="button secondary" href="/pedir-projeto">Pedir projeto elétrico</a><a class="button secondary" href="/arquitetos">Sou arquiteto</a></div>
+  </div>
+  <div class="questions"><details><summary>A conta de luz zera?<span aria-hidden="true"></span></summary><p>Não. Continuam o valor mínimo da distribuidora, a iluminação pública e uma parte do uso da rede, o Fio B. Em sistemas novos, essa parte é cobrada sobre a energia compensada: 60% do Fio B em 2026, 75% em 2027 e 90% em 2028.</p></details><details><summary>Funciona quando falta luz?<span aria-hidden="true"></span></summary><p>O sistema comum desliga junto com a rede, por segurança. Para continuar com energia, ele precisa de bateria e de um inversor preparado para isso.</p></details><details><summary>Dá para instalar em telhado virado para o sul?<span aria-hidden="true"></span></summary><p>Dá, com geração menor. Na região de São José dos Campos, um telhado a 10° voltado para o sul gera cerca de 88% do melhor caso. A 20°, cerca de 79%.</p></details><details><summary>Preciso de um projeto elétrico também?<span aria-hidden="true"></span></summary><p>Se você vai construir, reformar ou instalar carregador de carro e ar-condicionado, vale fazer os dois juntos. Assim o padrão de entrada e o quadro já nascem com espaço para o sistema solar.</p></details></div>
+</section></main>
+  <footer class="footer"><div class="wrap">
+    <div class="footer-top">
+      <div><a class="brand" href="/" aria-label="Sungrid MRO, início"><img src="/assets/marca.svg" width="34" height="34" alt=""><span>Sungrid <small>MRO</small></span></a><p>Projetos elétricos residenciais e comerciais.<br>São José dos Campos, SP.</p></div>
+      <nav aria-label="Links do rodapé"><a href="/como-funciona">Como funciona</a><a href="/energia-solar">Energia solar</a><a href="/arquitetos">Para arquitetos</a><a href="/faq">FAQ</a><a href="/contato">Contato</a><a href="https://sungridsolar.site/">Sungrid Solar</a></nav>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Sungrid MRO</span><nav aria-label="Informações do site"><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><a href="/cookies">Cookies</a></nav></div>
+  </div></footer>
+</body>
+</html>

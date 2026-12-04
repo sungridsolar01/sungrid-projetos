@@ -1,5 +1,6 @@
 import { catalogo, grupos, objetivos } from '../public/assets/demanda.js';
 import { comodos, detalhes, paredes, quadro, sistemas } from './planta-eletrica.mjs';
+import { energiaSolar } from './energia-solar.mjs';
 
 export const escape = (value = '') => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -17,7 +18,7 @@ const badge = name => `<span class="icon-box">${icon(name)}</span>`;
 const brand = `<a class="brand" href="/" aria-label="Sungrid MRO, início"><img src="/assets/marca.svg" width="34" height="34" alt=""><span>Sungrid <small>MRO</small></span></a>`;
 const button = (text, href, variant = 'primary') => `<a class="button ${variant}" href="${href}">${text}</a>`;
 const tag = text => `<p class="eyebrow">${text}</p>`;
-const nav = [['Início', '/'], ['Como funciona', '/como-funciona'], ['Para arquitetos', '/arquitetos'], ['FAQ', '/faq'], ['Contato', '/contato']];
+const nav = [['Início', '/'], ['Como funciona', '/como-funciona'], ['Energia solar', '/energia-solar'], ['Para arquitetos', '/arquitetos'], ['FAQ', '/faq'], ['Contato', '/contato']];
 const legalNav = [['Privacidade', '/privacidade'], ['Termos', '/termos'], ['Cookies', '/cookies']];
 const propertyTypes = [['residencial', 'Residencial'], ['comercial', 'Comercial']];
 const homeAnchors = { '/como-funciona': '#processo', '/faq': '#duvidas' };
@@ -38,7 +39,8 @@ export function layout(path, title, content, { description, internal = false } =
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" href="/assets/barlow-semi-condensed-600.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=17">
+  <link rel="stylesheet" href="/assets/site.css?v=18">
+  ${path === '/energia-solar' ? '<link rel="stylesheet" href="/assets/solar.css?v=1"><script src="/assets/solar.js?v=1" type="module"></script>' : ''}
   <script src="/assets/site.js?v=8" type="module"></script>
   ${path === '/' ? '<script src="/assets/planta.js?v=4" type="module"></script><script src="/assets/instalacao.js?v=1" type="module"></script>' : ''}
 </head>
@@ -276,6 +278,7 @@ function confirmation(title, text, extra = '') {
 const pages = {
   '/': ['Projetos elétricos residenciais e comerciais', () => home],
   '/como-funciona': ['Como funciona', () => page('Do imóvel ao projeto', 'Como funciona', 'Conte quais equipamentos o imóvel precisa atender. A partir do seu levantamento, a equipe Sungrid segue com o projeto elétrico.', `${nextSteps}<section class="panel prose"><h2>Já trabalha com um arquiteto?</h2><p>Se o arquiteto indicou a Sungrid, abra o link que ele enviou ou informe o código no fim do levantamento.</p><div class="actions">${button('Pedir projeto', '/pedir-projeto')}${button('Para arquitetos', '/arquitetos', 'secondary')}</div></section>`)],
+  '/energia-solar': ['Energia solar: calculadora e estudo de telhado', () => energiaSolar, 'Calcule placas, potência e valor do seu sistema de energia solar em São Paulo. Arquitetos podem estudar a orientação do telhado, o sol e a sombra.'],
   '/pedir-projeto': ['Pedir projeto', url => order(url.searchParams.get('indicacao')?.slice(0, 32) || '', url.searchParams.get('tipo'))],
   '/pedir-projeto/enviado': ['Pedido enviado', () => confirmation('Pedido enviado', 'Recebemos o seu levantamento. Nossa equipe vai analisar as informações e entrar em contato, e você receberá um orçamento para a elaboração do projeto com:', deliverables)],
   '/arquitetos': ['Para arquitetos', () => page('Parceria com arquitetos', 'Indique a Sungrid ao seu cliente', 'Compartilhe um link de indicação para que seu cliente envie o levantamento do imóvel e dos equipamentos diretamente à nossa equipe.', `<div class="actions">${button('Indicar cliente', '/arquitetos/indicar')}${button('Consultar estimativa', '/arquitetos/estimativa', 'secondary')}</div><ol class="process-grid architect-steps"><li><h3>Gere sua indicação</h3><p>Informe seu nome e e-mail profissional para ter acesso ao código.</p></li><li><h3>Compartilhe o link</h3><p>O cliente abre o formulário com o código já preenchido.</p></li><li><h3>O cliente envia o pedido</h3><p>A equipe recebe o levantamento vinculado à sua indicação.</p></li></ol>`)],
@@ -297,7 +300,7 @@ const pages = {
 
 export function publicPage(path, url) {
   const entry = Object.hasOwn(pages, path) ? pages[path] : null;
-  if (entry) return layout(path, entry[0], entry[1](url));
+  if (entry) return layout(path, entry[0], entry[1](url), { description: entry[2] });
   return layout(path, 'Página não encontrada', confirmation('Página não encontrada', 'Volte ao início para acessar os serviços da Sungrid.'));
 }
 
